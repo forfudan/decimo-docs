@@ -2,7 +2,7 @@
 # Builds the book into book/.
 #
 #   bash scripts/build.sh                                   # manual from DECIMO_REF below
-#   DECIMO_REF=v0.17.0 bash scripts/build.sh                # from another tag or branch
+#   DECIMO_REF=main bash scripts/build.sh                   # from another tag or branch
 #   DECIMO_MANUAL=../decimo/docs/user_manual.md bash scripts/build.sh   # a local copy
 #
 # It splits the manual into src/ (scripts/split_manual.py), then runs
@@ -12,10 +12,8 @@
 # cannot reach the site.
 set -euo pipefail
 
-# The decimo branch or tag that the site shows. It should become the latest
-# release tag (for example v0.17.0) once a release has the `mdbook:` comments
-# in its manual. This is the one line to change.
-: "${DECIMO_REF:=main}"
+# The decimo release tag that the site shows. Change it at each release.
+: "${DECIMO_REF:=v0.17.0}"
 
 # The release that theme/index.hbs was copied from. The template has to
 # match the mdbook that renders it, so change both together (see README.md).

@@ -16,9 +16,9 @@ You need Python 3. `scripts/build.sh` uses mdBook v0.5.4: the `mdbook` on
 `.cache/`.
 
 ```sh
-bash scripts/build.sh                                   # manual from DECIMO_REF (main)
+bash scripts/build.sh                                   # manual from DECIMO_REF (v0.17.0)
 DECIMO_MANUAL=../decimo/docs/user_manual.md bash scripts/build.sh   # a local copy
-DECIMO_REF=v0.17.0 bash scripts/build.sh                # another tag or branch
+DECIMO_REF=main bash scripts/build.sh                   # another tag or branch
 ```
 
 The book is written to `book/`. To preview while you edit the manual (after
@@ -101,10 +101,10 @@ heading.
 ## Which version of the manual
 
 The site shows the manual of the decimo branch or tag in `DECIMO_REF`, set on
-one line near the top of `scripts/build.sh`. It is `main` for now. It should
-become the latest release tag once a release has the `mdbook:` comments in its
-manual. That one line is the whole change (and decimo's
-`rebuild_book.yaml` should then run on a release; see its comments).
+one line near the top of `scripts/build.sh`: the latest release tag,
+`v0.17.0`. At each release, change that line and push. decimo's
+`rebuild_book.yaml` also asks Cloudflare to rebuild when a release is
+published.
 
 ## The theme
 
@@ -144,7 +144,8 @@ with static assets. `wrangler.jsonc` tells it to serve the `book/` folder.
    - Build command: `bash scripts/build.sh`
    - Deploy command: `npx wrangler deploy`
    - Optional variable `DECIMO_REF`: the decimo branch or tag to build from
-     (default `main`).
+     (default: the tag in `scripts/build.sh`). Leave it unset, or it overrides
+     that line.
 3. Save and deploy. Each push to `main` rebuilds the site.
 4. **Settings** → **Domains & Routes** → add the custom domain
    `decimo.mojo-lang.com`. If the DNS of `mojo-lang.com` is on Cloudflare, it
