@@ -79,8 +79,10 @@ The script also adds two notes to each page. Under the title, a page with
 Mojo examples says that they assume `from decimo.prelude import *` (unless
 the page already mentions the prelude). At the end, every page says which
 decimo branch or tag it was built from and links to its line in the manual.
-After the build, `scripts/build.sh` writes `sitemap.xml` and `robots.txt`
-from `src/SUMMARY.md`.
+After the build, `scripts/build.sh` writes `sitemap.xml`, `robots.txt` and
+`llms.txt` from `src/SUMMARY.md`. It also titles the front page "Decimo
+(formerly DeciMojo): …" instead of "Introduction - Decimo", so that a search
+for the old name finds it.
 
 mdBook's search splits words only at spaces and dashes, so `x.bit_length()`
 would be found only as `x.bit_length`. After the build,

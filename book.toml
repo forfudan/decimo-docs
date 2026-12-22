@@ -3,7 +3,7 @@ authors = ["ZHU Yuhao"]
 language = "en"
 src = "src"
 title = "Decimo"
-description = "The user manual of Decimo, an arbitrary-precision arithmetic library for Mojo"
+description = "The user manual of Decimo (formerly DeciMojo), an arbitrary-precision integer, decimal, binary floating-point, rational and complex library for Mojo"
 
 [build]
 # src/ is written by scripts/split_manual.py from decimo's user manual. A page

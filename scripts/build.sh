@@ -109,4 +109,64 @@ with open("book/sitemap.xml", "w", encoding="utf-8") as out:
 with open("book/robots.txt", "w", encoding="utf-8") as out:
     out.write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % site)
 PY
+# The front page is the first chapter, so mdBook titles it "Introduction -
+# Decimo". Searches and link previews show that title; give it the library's
+# old name too, which older pages still use.
+python3 - <<'PY'
+title = "Decimo (formerly DeciMojo): arbitrary-precision numbers for Mojo"
+path = "book/index.html"
+page = open(path, encoding="utf-8").read()
+for old in ("<title>Introduction - Decimo</title>",
+            '<meta property="og:title" content="Introduction - Decimo">'):
+    if old not in page:
+        raise SystemExit("build.sh: the front page has no " + old)
+page = page.replace("<title>Introduction - Decimo</title>", "<title>%s</title>" % title)
+page = page.replace('content="Introduction - Decimo"', 'content="%s"' % title)
+open(path, "w", encoding="utf-8").write(page)
+PY
+
+# /llms.txt (llmstxt.org): what the library is, how to install it, and every
+# page of the book, for tools that read a site on behalf of a language model.
+DECIMO_REF=$DECIMO_REF python3 - <<'PY'
+import os, re
+site = "https://decimo.mojo-lang.com/"
+ref = os.environ["DECIMO_REF"]
+lines = [
+    "# Decimo",
+    "",
+    "> Decimo (formerly DeciMojo) is an arbitrary-precision number library for Mojo, written in pure Mojo: "
+    "BigInt (BInt), BigDecimal (BDec), BigFloat (BFlt), Rational (Frac) and BigComplex (BComplex), "
+    "with a 128-bit fixed-point Decimal128 (Dec128) as well. "
+    "The same library is a Python package, a near drop-in for the standard library's `decimal`.",
+    "",
+    "This site documents Decimo %s." % ref,
+    "",
+    "- Mojo: `pixi add decimo`",
+    "- Python: `pip install decimo`",
+    "- Calculator: `brew install forfudan/tap/decimo`",
+    "",
+]
+summary = open("src/SUMMARY.md", encoding="utf-8").read().splitlines()
+lines += ["## User manual", ""]
+for line in summary[1:]:
+    if line.startswith("# "):
+        lines += ["", "## " + line[2:], ""]
+        continue
+    m = re.match(r"\s*-?\s*\[([^\]]+)\]\(([^)]+)\.md\)", line)
+    if not m:
+        continue
+    name, f = m.groups()
+    url = site if f == "introduction" else site + (f[: -len("index")] if f.endswith("index") else f)
+    lines.append("- [%s](%s)" % (name, url))
+lines += [
+    "",
+    "## Optional",
+    "",
+    "- [The whole manual as one Markdown file](https://raw.githubusercontent.com/forfudan/decimo/%s/docs/user_manual.md)" % ref,
+    "- [Changelog](https://github.com/forfudan/decimo/blob/%s/docs/changelog.md)" % ref,
+    "- [Source code](https://github.com/forfudan/decimo)",
+]
+open("book/llms.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+PY
+
 echo "build.sh: the book is in book/"
