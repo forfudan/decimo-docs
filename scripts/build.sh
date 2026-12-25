@@ -134,9 +134,10 @@ ref = os.environ["DECIMO_REF"]
 lines = [
     "# Decimo",
     "",
-    "> Decimo (formerly DeciMojo) is an arbitrary-precision number library for Mojo, written in pure Mojo: "
-    "BigInt (BInt), BigDecimal (BDec), BigFloat (BFlt), Rational (Frac) and BigComplex (BComplex), "
-    "with a 128-bit fixed-point Decimal128 (Dec128) as well. "
+    "> Decimo (formerly DeciMojo) is an arbitrary-precision numerics library for Mojo, written in pure Mojo, with a Pythonic interface. "
+    "It provides big integer (BigInt, BInt), decimal (BigDecimal, BDec), binary floating-point (BigFloat, BFlt), "
+    "rational (Rational, Frac), and complex (BigComplex, BComplex) number types, "
+    "plus a 128-bit fixed-point decimal type (Decimal128, Dec128). "
     "The same library is a Python package, a near drop-in for the standard library's `decimal`.",
     "",
     "This site documents Decimo %s." % ref,
