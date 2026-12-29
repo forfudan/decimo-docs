@@ -19,7 +19,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # The manual comes from DECIMO_REF in scripts/build.sh. No mdbook is
+      # The manuals come from the refs in versions.txt. No mdbook is
       # installed here, so the script downloads the pinned release.
       - name: Split the manual and build the book
         run: bash scripts/build.sh

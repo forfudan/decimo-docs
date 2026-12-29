@@ -16,9 +16,9 @@ You need Python 3. `scripts/build.sh` uses mdBook v0.5.4: the `mdbook` on
 `.cache/`.
 
 ```sh
-bash scripts/build.sh                                   # manual from DECIMO_REF (v0.17.0)
-DECIMO_MANUAL=../decimo/docs/user_manual.md bash scripts/build.sh   # a local copy
-DECIMO_REF=main bash scripts/build.sh                   # another tag or branch
+bash scripts/build.sh                                   # every version in versions.txt
+DECIMO_MANUAL=../decimo/docs/user_manual.md bash scripts/build.sh   # / only, from a local copy
+DECIMO_REF=main bash scripts/build.sh                   # the book at / from another ref
 ```
 
 The book is written to `book/`. To preview while you edit the manual (after
@@ -38,11 +38,13 @@ reloads the page.
 | --- | --- |
 | `book.toml` | the mdBook settings |
 | `scripts/split_manual.py` | cuts the manual into `src/` and writes `src/SUMMARY.md` |
-| `scripts/build.sh` | runs the split, then `mdbook build`; fails on any mdbook warning |
+| `versions.txt` | the versions the site shows: the path, the decimo ref and the name of each |
+| `scripts/build.sh` | runs the split, then `mdbook build`, for each version; fails on any mdbook warning |
 | `theme/index.hbs` | mdBook's own template with three changes (see below) |
 | `theme/ink.css` | the Ink colours, light and dark |
 | `theme/custom.css` | the reading width, the line height, the page notes, code wrapping on phones, and printing |
-| `theme/head.hbs` | link-preview tags for every page |
+| `theme/head.hbs` | link-preview tags for every page, and the list of versions |
+| `theme/version-menu.js` | the version menu, and the note on pages that are not the latest release |
 | `theme/favicon.svg` | the tab icon |
 | `theme/search-dots.js` | splits a search at dots |
 | `scripts/patch_search.js` | lets the search find a method by its own name |
@@ -100,13 +102,17 @@ A new section in the manual that has no `page` comment becomes part of the
 page above it. To give it a page of its own, add a `page` comment above its
 heading.
 
-## Which version of the manual
+## The versions of the manual
 
-The site shows the manual of the decimo branch or tag in `DECIMO_REF`, set on
-one line near the top of `scripts/build.sh`: the latest release tag,
-`v0.17.0`. At each release, change that line and push. decimo's
-`rebuild_book.yaml` also asks Cloudflare to rebuild when a release is
-published.
+`versions.txt` lists the versions the site shows. The first line is the latest
+release, served at `/`. `/dev/` is the manual on decimo's `main`. Every page has
+a menu that opens the same page in another version. Search engines are told to
+skip every version but the first.
+
+At each release, change the ref and the label of the first line to the new tag,
+and push. To keep an older release, add a line for it, such as
+`/v0.17.0/  v0.17.0  v0.17.0`. Manuals before v0.17.0 cannot be listed, because
+they have no `mdbook:` comments.
 
 ## The theme
 
@@ -145,9 +151,9 @@ with static assets. `wrangler.jsonc` tells it to serve the `book/` folder.
 2. Build settings:
    - Build command: `bash scripts/build.sh`
    - Deploy command: `npx wrangler deploy`
-   - Optional variable `DECIMO_REF`: the decimo branch or tag to build from
-     (default: the tag in `scripts/build.sh`). Leave it unset, or it overrides
-     that line.
+   - Optional variable `DECIMO_REF`: the decimo branch or tag to build the
+     book at `/` from. Leave it unset, or it overrides the first line of
+     `versions.txt`.
 3. Save and deploy. Each push to `main` rebuilds the site.
 4. **Settings** → **Domains & Routes** → add the custom domain
    `decimo.mojo-lang.com`. If the DNS of `mojo-lang.com` is on Cloudflare, it
